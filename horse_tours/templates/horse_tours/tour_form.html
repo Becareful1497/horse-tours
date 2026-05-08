@@ -1,0 +1,116 @@
+{% extends 'horse_tours/base.html' %}
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:1.5rem;">
+    <a href="{% url 'horse_tours:tour_list' %}" class="btn btn-secondary btn-sm">← Назад к списку</a>
+</div>
+
+<div class="page-header">
+    <h1>{{ page_title }}</h1>
+</div>
+
+<div class="form-card">
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div style="background:rgba(224,92,92,0.1); border:1px solid rgba(224,92,92,0.3); border-radius:var(--radius-sm); padding:1rem; margin-bottom:1.5rem;">
+            {% for error in form.non_field_errors %}
+            <p style="color:var(--red); font-size:0.9rem;">{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="form-grid">
+
+            <!-- Название -->
+            <div class="form-group full-width">
+                <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+                {{ form.title }}
+                {{ form.title.errors }}
+            </div>
+
+            <!-- Лошадь -->
+            <div class="form-group">
+                <label for="{{ form.horse_name.id_for_label }}">{{ form.horse_name.label }}</label>
+                {{ form.horse_name }}
+                {{ form.horse_name.errors }}
+            </div>
+
+            <!-- Порода -->
+            <div class="form-group">
+                <label for="{{ form.breed.id_for_label }}">{{ form.breed.label }}</label>
+                {{ form.breed }}
+                {{ form.breed.errors }}
+            </div>
+
+            <!-- Длительность -->
+            <div class="form-group">
+                <label for="{{ form.duration_hours.id_for_label }}">{{ form.duration_hours.label }}</label>
+                {{ form.duration_hours }}
+                {{ form.duration_hours.errors }}
+            </div>
+
+            <!-- Сложность -->
+            <div class="form-group">
+                <label for="{{ form.difficulty.id_for_label }}">{{ form.difficulty.label }}</label>
+                {{ form.difficulty }}
+                {{ form.difficulty.errors }}
+            </div>
+
+            <!-- Цена -->
+            <div class="form-group">
+                <label for="{{ form.price.id_for_label }}">{{ form.price.label }}</label>
+                {{ form.price }}
+                {{ form.price.errors }}
+            </div>
+
+            <!-- Место -->
+            <div class="form-group">
+                <label for="{{ form.location.id_for_label }}">{{ form.location.label }}</label>
+                {{ form.location }}
+                {{ form.location.errors }}
+            </div>
+
+            <!-- Инструктор -->
+            <div class="form-group">
+                <label for="{{ form.guide_name.id_for_label }}">{{ form.guide_name.label }}</label>
+                {{ form.guide_name }}
+                {{ form.guide_name.errors }}
+            </div>
+
+            <!-- Макс. участников -->
+            <div class="form-group">
+                <label for="{{ form.max_participants.id_for_label }}">{{ form.max_participants.label }}</label>
+                {{ form.max_participants }}
+                {{ form.max_participants.errors }}
+            </div>
+
+            <!-- Описание -->
+            <div class="form-group full-width">
+                <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+                {{ form.description }}
+                {{ form.description.errors }}
+            </div>
+
+            <!-- Доступность -->
+            <div class="form-group full-width">
+                <div class="form-checkbox-group">
+                    {{ form.is_available }}
+                    <label for="{{ form.is_available.id_for_label }}" style="text-transform:none; font-size:0.95rem; color:var(--text); letter-spacing:0; cursor:pointer;">
+                        {{ form.is_available.label }}
+                    </label>
+                </div>
+                {{ form.is_available.errors }}
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'horse_tours:tour_list' %}" class="btn btn-secondary">Отмена</a>
+            <button type="submit" class="btn btn-primary">{{ btn_label }}</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

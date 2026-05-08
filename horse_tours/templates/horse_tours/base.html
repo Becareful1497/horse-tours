@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Конные туры — откройте мир верховой езды и природы вместе с нами">
+    <title>{% block title %}Конные туры{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #0d0f14;
+            --surface: #161920;
+            --surface2: #1e2130;
+            --border: #2a2f45;
+            --accent: #c8993a;
+            --accent2: #e8b84b;
+            --accent-glow: rgba(200,153,58,0.18);
+            --green: #4caf7d;
+            --red: #e05c5c;
+            --text: #e8eaf0;
+            --text-muted: #7a8099;
+            --easy: #4caf7d;
+            --medium: #e8a43a;
+            --hard: #e05c5c;
+            --radius: 16px;
+            --radius-sm: 8px;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* NAV */
+        nav {
+            background: rgba(22,25,32,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0 2rem;
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent2);
+            letter-spacing: -0.3px;
+        }
+        .nav-logo span { font-size: 1.6rem; }
+        .nav-links { display: flex; gap: 8px; }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); background: var(--surface2); }
+        .btn-nav {
+            background: linear-gradient(135deg, var(--accent), var(--accent2)) !important;
+            color: #0d0f14 !important;
+            font-weight: 600 !important;
+        }
+        .btn-nav:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 4px 16px var(--accent-glow); }
+
+        /* MAIN */
+        main { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+        /* MESSAGES */
+        .messages { list-style: none; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 10px; }
+        .message {
+            padding: 14px 20px;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-left: 4px solid;
+            animation: slideIn 0.3s ease;
+        }
+        .message.success { background: rgba(76,175,125,0.12); border-color: var(--green); color: #7ddb9e; }
+        .message.error   { background: rgba(224,92,92,0.12);  border-color: var(--red);   color: #f08080; }
+        .message.warning { background: rgba(232,164,58,0.12); border-color: var(--medium); color: #e8b84b; }
+        @keyframes slideIn { from { opacity:0; transform: translateX(-12px); } to { opacity:1; transform: translateX(0); } }
+
+        /* CARDS */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+            border-color: var(--accent);
+        }
+
+        /* BADGES */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        .badge-easy   { background: rgba(76,175,125,0.15); color: var(--easy);   border: 1px solid rgba(76,175,125,0.3); }
+        .badge-medium { background: rgba(232,164,58,0.15); color: var(--medium); border: 1px solid rgba(232,164,58,0.3); }
+        .badge-hard   { background: rgba(224,92,92,0.15);  color: var(--hard);   border: 1px solid rgba(224,92,92,0.3); }
+        .badge-avail  { background: rgba(76,175,125,0.15); color: var(--easy);   border: 1px solid rgba(76,175,125,0.3); }
+        .badge-unavail{ background: rgba(224,92,92,0.15);  color: var(--red);    border: 1px solid rgba(224,92,92,0.3); }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 22px;
+            border-radius: var(--radius-sm);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            letter-spacing: 0.2px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #0d0f14;
+        }
+        .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 6px 20px var(--accent-glow); }
+        .btn-secondary {
+            background: var(--surface2);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-danger {
+            background: rgba(224,92,92,0.15);
+            color: var(--red);
+            border: 1px solid rgba(224,92,92,0.3);
+        }
+        .btn-danger:hover { background: var(--red); color: white; }
+        .btn-sm { padding: 7px 14px; font-size: 0.82rem; }
+
+        /* FORMS */
+        .form-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .form-group label { font-size: 0.88rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .form-input, .form-select, .form-textarea {
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            padding: 12px 16px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        .form-select option { background: var(--surface); }
+        .form-textarea { resize: vertical; min-height: 120px; }
+        .form-checkbox-group { display: flex; align-items: center; gap: 10px; }
+        .form-checkbox { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; }
+        .errorlist { list-style: none; margin-top: 4px; }
+        .errorlist li { color: var(--red); font-size: 0.83rem; }
+        .form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+
+        /* PAGE HEADER */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .page-header h1 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.5px; }
+        .page-header h1 span { color: var(--accent2); }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        /* STATS ROW */
+        .stats-row { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 160px;
+        }
+        .stat-icon { font-size: 1.8rem; }
+        .stat-value { font-size: 1.5rem; font-weight: 800; color: var(--accent2); }
+        .stat-label { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* EMPTY STATE */
+        .empty-state { text-align: center; padding: 5rem 2rem; }
+        .empty-state .icon { font-size: 5rem; margin-bottom: 1rem; }
+        .empty-state h2 { font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-muted); }
+
+        /* GRID */
+        .tours-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
+
+        /* PAGINATION */
+        .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 2.5rem; }
+        .pagination a, .pagination span {
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .pagination a { background: var(--surface); border: 1px solid var(--border); color: var(--text); transition: all 0.2s; }
+        .pagination a:hover { border-color: var(--accent); color: var(--accent); }
+        .pagination .current { background: var(--accent); color: #0d0f14; }
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .nav-links .hide-mobile { display: none; }
+            main { padding: 1rem; }
+            .tours-grid { grid-template-columns: 1fr; }
+            .page-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="nav-inner">
+        <a class="nav-logo" href="{% url 'horse_tours:tour_list' %}">
+            <span>🐴</span> КонныеТуры
+        </a>
+        <div class="nav-links">
+            <a href="{% url 'horse_tours:tour_list' %}">Все туры</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li class="message {{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    🐴 КонныеТуры &mdash; Django CRUD &copy; 2024
+</footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+{% extends 'horse_tours/base.html' %}
+{% block title %}{{ tour.title }}{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:1.5rem;">
+    <a href="{% url 'horse_tours:tour_list' %}" class="btn btn-secondary btn-sm">← Назад к списку</a>
+</div>
+
+<div>
+
+    <!-- Основная информация -->
+    <div>
+        <div class="card" style="padding:2rem; margin-bottom:1.5rem;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.5rem; flex-wrap:wrap; gap:12px;">
+                <div>
+                    <h1 style="font-size:2rem; font-weight:800; letter-spacing:-0.5px; margin-bottom:0.5rem;">{{ tour.title }}</h1>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <span class="badge {% if tour.is_available %}badge-avail{% else %}badge-unavail{% endif %}">
+                            {% if tour.is_available %}✓ Доступен{% else %}✗ Недоступен{% endif %}
+                        </span>
+                        <span class="badge" style="background:var(--surface2);color:var(--text-muted);border:1px solid var(--border);">
+                            ⏱ {{ tour.duration_hours }} ч
+                        </span>
+                    </div>
+                </div>
+                <div style="text-align:right;">
+                    <div style="font-size:2rem; font-weight:800; color:var(--accent2);">{{ tour.price|floatformat:0 }} сом</div>
+                    <div style="font-size:0.82rem; color:var(--text-muted);">за тур</div>
+                </div>
+            </div>
+
+            <div style="background:var(--surface2); border-radius:var(--radius-sm); padding:1.2rem; margin-bottom:1.5rem;">
+                <h3 style="font-size:0.85rem; text-transform:uppercase; color:var(--text-muted); font-weight:600; letter-spacing:0.5px; margin-bottom:0.8rem;">Описание тура</h3>
+                <p style="line-height:1.7; color:var(--text);">{{ tour.description }}</p>
+            </div>
+
+            <!-- Детали в таблице -->
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+                <div style="background:var(--surface2); border-radius:var(--radius-sm); padding:1rem;">
+                    <div style="font-size:0.78rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">🐎 Лошадь</div>
+                    <div style="font-weight:600;">{{ tour.horse_name }}</div>
+                </div>
+
+                <div style="background:var(--surface2); border-radius:var(--radius-sm); padding:1rem;">
+                    <div style="font-size:0.78rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">📍 Место</div>
+                    <div style="font-weight:600;">{{ tour.location }}</div>
+                </div>
+                <div style="background:var(--surface2); border-radius:var(--radius-sm); padding:1rem;">
+                    <div style="font-size:0.78rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">👤 Инструктор</div>
+                    <div style="font-weight:600;">{{ tour.guide_name }}</div>
+                </div>
+                <div style="background:var(--surface2); border-radius:var(--radius-sm); padding:1rem;">
+                    <div style="font-size:0.78rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">👥 Макс. участников</div>
+                    <div style="font-weight:600;">{{ tour.max_participants }} чел.</div>
+                </div>
+                <div style="background:var(--surface2); border-radius:var(--radius-sm); padding:1rem;">
+                    <div style="font-size:0.78rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">📅 Создан</div>
+                    <div style="font-weight:600;">{{ tour.created_at|date:"d.m.Y H:i" }}</div>
+                </div>
+            </div>
+        </div>
+        <div style="display:flex; gap:12px; justify-content:flex-end; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+            <a href="{% url 'horse_tours:tour_delete' tour.pk %}" class="btn btn-danger">
+                🗑️ Удалить тур
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+@media (max-width: 768px) {
+    div[style*="grid-template-columns: 1fr 340px"] {
+        display: flex !important;
+        flex-direction: column;
+    }
+}
+</style>
+{% endblock %}

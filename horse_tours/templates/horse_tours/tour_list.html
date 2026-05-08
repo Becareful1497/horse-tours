@@ -1,0 +1,124 @@
+{% extends 'horse_tours/base.html' %}
+{% block title %}Все конные туры{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🐴 Конные <span>туры</span></h1>
+</div>
+
+<!-- Статистика -->
+<div class="stats-row">
+    <div class="stat-card">
+        <div class="stat-icon">🗂️</div>
+        <div>
+            <div class="stat-value">{{ total_count }}</div>
+            <div class="stat-label">Всего туров</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div>
+            <div class="stat-value">{{ available_count }}</div>
+            <div class="stat-label">Доступны</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">🚫</div>
+        <div>
+            <div class="stat-value">{{ total_count|add:"-"|add:available_count }}</div>
+            <div class="stat-label">Недоступны</div>
+        </div>
+    </div>
+</div>
+
+<!-- Фильтры -->
+<div style="display:flex; gap:10px; margin-bottom:1.5rem; flex-wrap:wrap;">
+    <a href="{% url 'horse_tours:tour_list' %}" class="btn btn-secondary btn-sm">Все</a>
+    <a href="?difficulty=easy" class="btn btn-sm" style="background:rgba(76,175,125,0.12);color:#4caf7d;border:1px solid rgba(76,175,125,0.3);">🟢 Лёгкий</a>
+    <a href="?difficulty=medium" class="btn btn-sm" style="background:rgba(232,164,58,0.12);color:#e8a43a;border:1px solid rgba(232,164,58,0.3);">🟡 Средний</a>
+    <a href="?difficulty=hard" class="btn btn-sm" style="background:rgba(224,92,92,0.12);color:#e05c5c;border:1px solid rgba(224,92,92,0.3);">🔴 Трудный</a>
+    <a href="?available=1" class="btn btn-sm" style="background:rgba(200,153,58,0.12);color:#e8b84b;border:1px solid rgba(200,153,58,0.3);">✅ Доступные</a>
+</div>
+
+{% if tours %}
+<div class="tours-grid">
+    {% for tour in tours %}
+    <div class="card" style="display:flex; flex-direction:column;">
+        <!-- Header -->
+        <div style="padding:1.5rem 1.5rem 1rem; border-bottom:1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:0.75rem;">
+                <h2 style="font-size:1.1rem; font-weight:700; line-height:1.3;">{{ tour.title }}</h2>
+                <span class="badge {% if tour.is_available %}badge-avail{% else %}badge-unavail{% endif %}" style="white-space:nowrap;">
+                    {% if tour.is_available %}✓ Доступен{% else %}✗ Закрыт{% endif %}
+                </span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <span class="badge" style="background:var(--surface2);color:var(--text-muted);border:1px solid var(--border);">
+                    ⏱ {{ tour.duration_hours }}ч
+                </span>
+            </div>
+        </div>
+
+        <!-- Body -->
+        <div style="padding:1.2rem 1.5rem; flex:1; display:flex; flex-direction:column; gap:0.6rem;">
+            <div style="display:flex; align-items:center; gap:8px; font-size:0.9rem;">
+                <span>🐎</span>
+                <span style="color:var(--text-muted);">Лошадь:</span>
+                <strong>{{ tour.horse_name }}</strong>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; font-size:0.9rem;">
+                <span>📍</span>
+                <span style="color:var(--text-muted);">Место:</span>
+                <span>{{ tour.location }}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; font-size:0.9rem;">
+                <span>👤</span>
+                <span style="color:var(--text-muted);">Инструктор:</span>
+                <span>{{ tour.guide_name }}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; font-size:0.9rem;">
+                <span>👥</span>
+                <span style="color:var(--text-muted);">Макс. участников:</span>
+                <span>{{ tour.max_participants }}</span>
+            </div>
+
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-top:4px; line-height:1.5;">
+                {{ tour.description|truncatewords:18 }}
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div style="padding:1rem 1.5rem; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
+            <div style="font-size:1.3rem; font-weight:800; color:var(--accent2);">
+                {{ tour.price|floatformat:0 }} сом
+            </div>
+            <div style="display:flex; gap:8px;">
+                <a href="{% url 'horse_tours:tour_detail' tour.pk %}" class="btn btn-secondary btn-sm">👁 Детали</a>
+                <a href="{% url 'horse_tours:tour_delete' tour.pk %}" class="btn btn-sm" style="background:rgba(224,92,92,0.1);color:var(--red);border:1px solid rgba(224,92,92,0.25);">🗑</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Пагинация -->
+{% if is_paginated %}
+<div class="pagination">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">← Назад</a>
+    {% endif %}
+    <span class="current">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Вперёд →</a>
+    {% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<div class="empty-state">
+    <div class="icon">🐴</div>
+    <h2>Туров пока нет</h2>
+    <p style="color:var(--text-muted); margin-bottom:1.5rem;">Добавьте первый тур через <a href="/admin/" style="color:var(--accent2)">админку</a>.</p>
+</div>
+{% endif %}
+{% endblock %}
